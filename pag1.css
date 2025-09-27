@@ -1,0 +1,190 @@
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('image/close-up-coffee-powder-beans.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.85;
+    z-index: -1;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: hsl(22, 50%, 32%);
+    color: white;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.navbar .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    width: 50px;
+    height: 40px;
+}
+
+.navbar .store-name {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    color: #ddd;
+}
+
+
+.carousel-item img {
+    height: 100vh;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background-color: rgba(0, 0, 0, 0.5); 
+    padding: 20px;
+    border-radius: 5px;
+    position: absolute;
+    right: 0;
+    left: 0;
+    bottom: 40px;
+}
+
+.carousel-caption h5,
+.carousel-caption p {
+    background-color: transparent;
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+
+.home-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.home-content {
+    max-width: 700px;
+    background-color: rgba(248, 245, 239, 0.85);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.home-content h1 {
+    font-size: 3em;
+    color: #4b3832;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.home-content .btn-primary {
+    background-color: hsl(22, 50%, 32%);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.home-content .btn-primary:hover {
+    background-color: hsl(22, 60%, 42%);
+}
+
+
+.footer {
+    background-color: #77472b;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/*
+
+*/
+@media (max-width: 768px) {
+   
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .navbar .logo-container {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 5px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+   
+    .home-content {
+        padding: 20px;
+    }
+
+    .home-content h1 {
+        font-size: 2em;
+    }
+
+    .home-content p {
+        font-size: 1em;
+    }
+}

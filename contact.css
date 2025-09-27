@@ -1,0 +1,249 @@
+/*
+========================================
+التصميم العام للصفحة
+========================================
+*/
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #f5f0e9; 
+}
+
+/* 🛠️ تصحيح: مُحدِّد الخلفية مُستقل الآن */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../image/cap2.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.85;
+    z-index: -1;
+}
+
+/*
+========================================
+تصميم شريط التنقل (Navbar)
+========================================
+*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: hsl(22, 50%, 32%);
+    color: white;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.navbar .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    width: 50px;
+    height: 40px;
+}
+
+.store-name {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ddd;
+}
+
+
+/*
+========================================
+تنسيق منطقة المحتوى الرئيسية
+========================================
+*/
+.contact-section {
+    /* هذه الخصائص تضمن توسيط البطاقة أفقياً وعمودياً */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding: 50px 20px;
+}
+
+/*
+========================================
+تنسيق بطاقة التواصل (الخلفية والحجم)
+========================================
+*/
+.contact-card {
+    /* 🛠️ تعديل: جعل عرض البطاقة 50% من الشاشة */
+    max-width: 50%; 
+    width: 100%; 
+    display: block; 
+    margin: 0 auto; /* هذا يساعد على التوسيط الأفقي */
+    background-color: white; 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+    overflow: hidden;
+}
+
+/* تنسيق منطقة معلومات التواصل */
+.contact-info-area {
+    display: block; 
+    width: 100%;
+    /* 🛠️ تأكيد توسيط النص الرئيسي في الحاوية */
+    text-align: center; 
+    padding: 40px; 
+    
+    background-color: #4b3832; 
+    color: #f5f0e9; 
+}
+
+.contact-info-area h3 {
+    color: #e0c8b2; 
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0c8b2;
+    padding-bottom: 10px;
+}
+
+.contact-info-area h4 {
+    color: #e0c8b2;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/*
+========================================
+تنسيق تفاصيل الاتصال (توسيط المعلومات)
+========================================
+*/
+.contact-details-group {
+    display: flex;
+    flex-direction: column;
+    /* 🛠️ تعديل: توسيط مجموعة العناصر عمودياً */
+    align-items: center; 
+    padding: 0 10px; 
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); 
+    padding-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: row-reverse; 
+    /* 🛠️ تعديل: توسيط أفقي للأيقونة والنص */
+    justify-content: center; 
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 1.05em;
+    /* 🛠️ تعديل: توسيط النص داخل العنصر */
+    text-align: center; 
+}
+
+.info-item i {
+    color: #e0c8b2; 
+    font-size: 1.5em; 
+    margin-top: 0;
+}
+
+.info-item p {
+    margin: 0;
+}
+
+/*
+========================================
+تكبير وتنسيق أيقونات التواصل الاجتماعي
+========================================
+*/
+.social-icons {
+    display: flex;
+    justify-content: center; 
+    margin-top: 35px; 
+    margin-bottom: 0;
+    gap: 30px; 
+}
+
+.social-icons a {
+    color: #f5f0e9;
+    font-size: 2.8em; 
+    transition: color 0.3s, transform 0.2s;
+}
+
+.social-icons a:hover {
+    color: #e0c8b2;
+    transform: scale(1.1); 
+}
+
+/*
+========================================
+تصميم التذييل (Footer)
+========================================
+*/
+.footer {
+    background-color: #77472b;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/*
+========================================
+التصميم المتجاوب (Responsive Design)
+========================================
+*/
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 15px;
+    }
+    .navbar .logo-container {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+    }
+    .contact-info-area {
+        padding: 30px 20px;
+    }
+    .contact-card {
+        /* لتكون أكبر على الجوال */
+        max-width: 90%; 
+    }
+}

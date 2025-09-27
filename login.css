@@ -1,0 +1,233 @@
+/*
+========================================
+التصميم العام للصفحة
+========================================
+*/
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #f5f0e9; 
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../image/باك.jpg'); 
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8; 
+    z-index: -1;
+}
+
+/*
+========================================
+تصميم شريط التنقل (Navbar)
+========================================
+*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: hsl(22, 50%, 32%);
+    color: white;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.navbar .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    width: 50px;
+    height: 40px;
+}
+
+.store-name {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ddd;
+}
+
+/*
+========================================
+تصميم منطقة المحتوى الرئيسية
+========================================
+*/
+main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/*
+========================================
+تصميم حاوية تسجيل الدخول (Form Container)
+========================================
+*/
+.login-container {
+    max-width: 400px;
+    width: 100%;
+    background-color: rgba(248, 245, 239, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.login-container h2 {
+    font-size: 2.2em;
+    color: #4b3832;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.form-group {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+/* تنسيق زر الدخول */
+.login-btn {
+    width: 100%;
+    background-color: hsl(22, 50%, 32%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s;
+    font-weight: bold;
+}
+
+.login-btn:hover {
+    background-color: hsl(22, 60%, 42%);
+    transform: translateY(-2px);
+}
+
+/*
+========================================
+روابط إضافية وتنسيقات التحقق (Validation)
+========================================
+*/
+.extra-links {
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.extra-links a {
+    color: #4b3832;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.extra-links a:hover {
+    color: #77472b;
+    text-decoration: underline;
+}
+
+.form-group input:invalid:focus {
+    border-color: #d9534f;
+    box-shadow: 0 0 5px rgba(217, 83, 79, 0.5);
+}
+
+/*
+========================================
+تصميم التذييل (Footer)
+========================================
+*/
+.footer {
+    background-color: #77472b;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/*
+========================================
+التصميم المتجاوب (Responsive Design)
+========================================
+*/
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 15px;
+    }
+    .navbar .logo-container {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .navbar .nav-links {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+    }
+    .login-container {
+        padding: 25px;
+        max-width: 90%;
+    }
+}
